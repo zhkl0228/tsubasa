@@ -392,6 +392,9 @@ func main() {
 	set.Stops(ctx, stop)
 
 	if *mode == "server" {
+		if *lookSite == nodeSiteAddress {
+			startSite()
+		}
 		cfg.KernelHolds = heedMemory()
 		if goesOn {
 			socks = held.Listened(socks)

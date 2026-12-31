@@ -9,6 +9,8 @@
 
 # tsubasa
 
+[节点版构建、发布与内置站点](FORK.md)
+
 **A UDP tunnel for bad network paths.** tsubasa carries traffic between two
 machines you run, across links that lose packets, reorder them, drop packets
 of certain sizes, or block UDP altogether, and keeps it moving where an

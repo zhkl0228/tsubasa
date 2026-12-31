@@ -1,0 +1,35 @@
+name: Fork release (Linux)
+
+on:
+  push:
+    tags: ['fork-v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Build preview (e.g. fork-v314.03.1)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Test and build
+        env:
+          FORK_TAG: ${{ inputs.tag || github.ref_name }}
+        run: bash tools/release/fork.sh "$FORK_TAG"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tsubasa-tun-linux
+          path: dist/fork/
+      - name: Publish node release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes --latest dist/fork/*
